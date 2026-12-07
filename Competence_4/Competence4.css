@@ -1,24 +1,62 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://googleapis.com');
+
+* {
+  box-sizing: border-box;
+}
 
 body {
-   background: #37CE37;
-   background: linear-gradient(135deg, #37CE37, #78E2A8);
+  background: linear-gradient(135deg, #37CE37, #78E2A8);
+  font-family: "Raleway", sans-serif;
+  color: #1a1a1a;
+  line-height: 1.6;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
 }
 
-title {
-	color:#52357B;
-	text-align:center;
-	font-family: "Raleway", sans-serif;
-	display:block;
-	font-size:50px;
+/* Titre principal de la page (à mettre dans un <h1>, pas <title>) */
+h1.titre-principal {
+  color: #52357B;
+  text-align: center;
+  font-size: 46px;
+  margin-bottom: 20px;
 }
 
+/* Titres des apprentissages critiques */
 h1 {
-	color:#52357B;
-	font-family: "Raleway", sans-serif;
-	font-size:40px;
+  color: #52357B;
+  font-size: 32px;
+  margin-top: 45px;
+  border-bottom: 2px solid rgba(82, 53, 123, 0.25);
+  padding-bottom: 8px;
 }
 
 h2 {
-	font-size:30px;
-}	
+  font-size: 22px;
+  font-weight: 600;
+}
+
+p {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+/* Correction majeure : empêche les images de déborder et d'écraser le texte */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto 8px auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Légendes sous les images */
+img + p, figcaption {
+  text-align: center;
+  font-style: italic;
+  font-size: 14px;
+  color: #2c2c2c;
+  margin-bottom: 25px;
+}
+

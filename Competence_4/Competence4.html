@@ -17,18 +17,51 @@
   
   <h1>Mettre à jour de manière pertinente une base de données relationnelle :</h1>
   
-  <div style="display: flex; align-items: flex-start;">
+  <div style="display: flex; align-items: flex-start;" id="AC1">
   <div style="flex: 2; padding-right: 20px;">
   
-  <h2>Dans cet exemple, j’ai réalisé un script SQL permettant d’insérer et de supprimer des données dans différentes tables à 
-  l’aide des commandes INSERT et DELETE. Ce travail illustre ma capacité à mettre à jour une base de données 
-  relationnelle de manière pertinente.</h2>
+  <h3>
+              Dans le cadre de ce projet, j'ai participé au développement d'un outil web permettant de
+              visualiser les candidatures Parcoursup reçues par l'établissement. Les données sources
+              étant fournies sous forme de fichiers Excel bruts, l'objectif était de concevoir une base de
+              données relationnelle (candidats, établissements d'origine, types de diplômes) et de développer
+              un script d'importation en PHP capable de peupler et mettre à jour cette base sans doublons ni
+              erreurs de liaison.
+            </h3>
+
+          </br>
+            <h3>
+              J'ai relié les tables entre elles via des clés étrangères (FOREIGN KEY) et appliqué des
+              contraintes strictes (PRIMARY KEY, NOT NULL, CHECK). Cela garantit qu'un candidat est 
+              obligatoirement rattaché à un diplôme et à un établissement valides.
+            </h3>
+            
+          </br>
+            <h3>
+              J'ai développé une méthode PHP (addEtudiant) chargée de nettoyer et typer les données issues
+              des fichiers Excel avant de les insérer via des requêtes préparées. Pour respecter l'intégrité référentielle,
+              le script insère d'abord le candidat (table parente), puis alimente les tables dépendantes
+              (EtablissementOrigine, Diplome, Specialites) liées par la clé (anneeCand, numCand). L'ensemble des
+              4 insertions est encadré par une transaction SQL (beginTransaction / commit / rollback) garantissant
+              qu'aucun candidat ne soit enregistré partiellement en cas d'erreur, tout en gérant les doublons via
+              des clauses ON CONFLICT.
+            </h3>
 
   </div>
-  <div style="flex: 1;">
-    <img src="./Ressources/Insert_delete.png" alt="Script d'insertion et de supression" style="max-width: 100%;">
-  </div>
+
+  
+
 </div>
+
+<div style="flex: 1;">
+    <img src="./Ressources/creation_sql.png" alt="Script SQL de création" style="max-width: 100%;">
+    <figcaption>Création de tables en SQL</figcaption>
+  </div>
+
+  <div style="flex: 1;">
+    <img src="./Ressources/insertion_sql.png" alt="Script PHP d'insertion" style="max-width: 100%;">
+      <figcaption>Insertion de données dans des tables via PHP</figcaption>
+  </div>
 
 
 <h1>Effectuer des interrogations efficaces et bien afficher les résultats</h1>
@@ -36,44 +69,129 @@
   <div style="display: flex; align-items: flex-start;">
   <div style="flex: 2; padding-right: 20px;">
   
-  <h2>Dans cet exemple, selon la structure de base de données suivante, [lien] j'ai écrit une requête SQL qui affiche les clients n'ayant 
-  pas acheté de lampe avec la commande "SELECT" et l'opérateur "EXCEPT" qui est équivalent à la différence entre deux ensembles.
-  Pour cela, j'ai utilisé une jointure "INNER JOIN" pour relier la table des clients à celle des achats ; elle même reliée à celle
-  des produits, conbinée à une condition "WHERE" qui sélectionne les produits de type lampe.</h2>
+  <h3>
+              Toujours dans le cadre de l'outil web Parcoursup, une fois les données importées, il fallait permettre
+              aux enseignants de consulter rapidement les dossiers classés par année et d'exporter les résultats.
+              L'objectif était de concevoir des requêtes SQL performantes pour rassembler les informations réparties sur
+              plusieurs tables et les formater pour un affichage lisible.
+            </h3>
+            
+            </br>
+
+            <h3>
+              Dans "EtudiantRepository.php", j'ai développé des méthodes d'interrogation ciblées (findEtudiantByYear, findEtudiantByYearForExport)
+              pour rassembler et formater efficacement les données : 
+            
+            
+            </h3>
+            </br>
+            <h3>
+              -Jointures optimisées (LEFT JOIN) : Croisement en une seule requête des tables "Candidat", "EtablissementOrigine", "Diplome" et "Specialites"
+              sur (anneeCand, numCand), évitant les requêtes multiples tout en conservant les dossiers incomplets.
+            </h3>
+
+            </br>
+            <h3>
+              -Traitement côté SGBD : Filtrage par année (WHERE) et tri par note (ORDER BY noteDossier DESC NULLS LAST) directement en SQL pour alléger
+              le code PHP et afficher immédiatement les meilleurs profils.
+            </h3>
+
+            </br>
+            <h3>
+              -Sélection stricte des colonnes utiles (sans SELECT *) et utilisation d'alias SQL (AS "...") pour aligner directement les données avec les
+              tableaux web et l'export CSV.
+            </h3>
 
   </div>
-  <div style="flex: 1;">
-    <img src="./Ressources/Requete.png" alt="Image de requête" style="max-width: 100%;">
-  </div>
+
+
 </div>
+
+<div style="flex: 1;">
+    <img src="./Ressources/Requete.png" alt="Requête via une méthode PHP" style="max-width: 100%;">
+      <figcaption>Méthode PHP permettant d'obtenir la liste des candidats en fonction d'une année avec les données correspondantes.</figcaption>
+  </div>
+
+  <div>
+    <img src="./Ressources/interface_appli.png" alt="Interface de l'application" style="max-width: 100%;">
+    <figcaption>Interface de l'application montrant l'affichage des données</figcaption>
+  </div>
 
 <h1>Concevoir la BD en analysant le cahier des charges</h1>
   
   <div style="display: flex; align-items: flex-start;">
   <div style="flex: 2; padding-right: 20px;">
     
-  <h2>Lors de la SAE 2.04 qui a consisté à concevoir une base de données pour gérer un championnat de ski alpin,
-  j'ai réalisé, à partir du cahier des charges, un diagramme de classes UML qui décrit les relations entre les 
-  différentes entités du schéma relationnel. Pour cela, j'ai eu recours au logiciel LucidChart.</h2>
+   <h3>
+              Dans le cadre de l'outil web Parcoursup, il a fallu concevoir l'architecture de la base
+              de données relationnelle à partir du cahier des charges. L'enjeu principal était double :
+              structurer un volume important de données hétérogènes issues des exports Parcoursup (identité,
+              parcours scolaire, notes, établissements) tout en intégrant les besoins fonctionnels propres à
+              l'application (gestion des comptes enseignants et sécurité des accès).
+            </h3>
+            
+            </br>
+
+            <h3>
+              Une fois ces deux modèles valdiés, il a été possible d'implémenter la base de données via un script 
+              SQL dédié (présenté dans la <a href="#AC1">partie précédente</a>)
+            </h3>
   
   </div>
-  <div style="flex: 1;">
-    <img src="./Ressources/UML.png" alt="Diagramme UML" width="600" height="300" >
-  </div>
+
 </div>
+
+<div style="flex: 1;">
+  <img src="./Ressources/MCD_Parcoursup.png.webp" alt="MCD Parcoursup" style="max-width: 100%;">
+  <figcaption>MCD Parcoursup</figcaption>
+</div>
+
+  <div style="flex: 1;">
+    <img src="./Ressources/MCD_Comptes.png.webp" alt="MCD de la partie authentification" style="max-width: 100%;">
+    <figcaption>MCD de la partie authentification</figcaption>
+  </div>
 
 <h1>Assurer la cohérence et la qualité de la base de données</h1>
   
   <div style="display: flex; align-items: flex-start;">
   <div style="flex: 2; padding-right: 20px;">
   
-  <h2>Dans cet exemple, tiré de la SAE 2.04, j'ai écrit des foncions et des vues en SQL, ce qui assure la cohérence et la qualité
-  de la base de données. Cela m'a permis de faciliter l'exploitation des données.</h2>
+  <h3>
+              Les exports Parcoursup comportent de nombreuses données absentes, notamment pour les candidats
+              étrangers (sans Fiche Avenir ni spécialités françaises). Pour fiabiliser l'importation en PHP (PDO),
+              trois verrous ont été déployés :
+            </h3>
+            
+            </br>
+
+            <h3>
+              1. Contraintes SGBD (PostgreSQL) : verrouillage des champs vitaux (NOT NULL), autorisation ciblée du NULL
+              pour les notes des profils internationaux, et garantie d'unicité par clé primaire composite (anneeCand, numCand)
+              et clés étrangères.
+            </h3>
+
+            </br>
+
+            <h3>
+              2. Qualité et nettoyage (PHP / SQL) : typage strict et traitement des cases vides à l'importation (?? 'NA', NULL),
+              gestion des doublons via ON CONFILCT, et requêtes de lecture sécurisées (LEFT JOIN, NULLS LAST) pour ne pas fausser
+              les classements.
+            </h3>
+
+            </br>
+
+            <h3>
+              3. Cohérence transactionnelle (PDO) : encapsulation des insertions multi-tables (Candidat, Diplome, Specialites, EtablissementOrigine)
+              dans une transaction (beginTransaction / commit / rollback) pour annuler tout enregistrement partiel en cas d'erreur.
+            </h3>
 
   </div>
-  <div style="flex: 1;">
-    <img src="./Ressources/Vues_fonctions.png" alt="Exemple de fonction/vue" style="max-width: 100%;">
-  </div>
+
+</div>
+
+<div style="flex: 1;">
+  <img src="./Ressources/find_etudiant_export.png" alt="Méthode findEtudiantByYearForExport()" style="max-width: 100%;">
+  <figcaption>Méthode findEtudiantByYearForExport() qui garantie la cohérence et la conformité lors de l'export des données</figcaption>
 </div>
 
 <h1>S’appuyer sur les modèles de données utilisés</h1>
@@ -81,13 +199,16 @@
   <div style="display: flex; align-items: flex-start;">
   <div style="flex: 2; padding-right: 20px;">
   
-  <h2>Dans cet exemple, tiré de la SAE 1.04, j'ai traduit le <a href="./Ressources/Diagramme.pdf"> diagramme UML suivant</a> 
-  en schéma relationnel. Cela m'a permis de m'appuyer sur un modèle de données structuré pour une conception efficace.</h2>
+  <h3>Dans cet exemple, j'ai traduit le <a href="./Ressources/Diagramme.pdf"> diagramme de classes suivant</a> 
+  en schéma relationnel. Cela m'a permis de m'appuyer sur un modèle de données structuré pour une conception efficace.</h3>
 
   </div>
-  <div style="flex: 1;">
-    <img src="./Ressources/Schema_relationnel.png" alt="Schéma relationnel" style="max-width: 100%;">
-  </div>
+
+</div>
+
+<div style="flex: 1;">
+  <img src="./Ressources/Schema_relationnel.png" alt="Création d'un utilisateur invité" style="max-width: 100%;">
+  <figcaption>Schéma relationnel adapté du diagramme</figcaption>
 </div>
 
 </body>
