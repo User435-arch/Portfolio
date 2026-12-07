@@ -1,6 +1,6 @@
 <?php
 // Chemin exact vers votre fichier EtudiantRepository.php
-$fichier = '../../Competence_4/Ressources/EtudiantRepository.php';
+$fichier = './Ressources/EtudiantRepository.php';
 
 if (file_exists($fichier)) {
     // En-têtes pour forcer le téléchargement du code source
